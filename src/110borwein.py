@@ -17,7 +17,7 @@ def f(x, n):
         return 1
     resultat = 1
     for k in range(0, n + 1):
-        resultat = resultat * (math.sin(x / 2 * k + 1) / (x / 2 * k + 1))
+        resultat = resultat * math.sin(x / (2 * k + 1)) / (x / (2 * k + 1))
     return resultat
 
 def midpoint(n):
@@ -39,26 +39,33 @@ def trapezoidal(n):
     trap = h * somme
     return trap
 
-def simpson(n):
-    h = h_letter()
-    x = h
-    somme = f(0, n) + f(5000, n)
-    while (x < 5000):
-        if (x / h) % 2 == 1:
-            somme += 4 * f(x, n)
-        if (x / h) % 2 == 0:
-            somme += 2 * f(x, n)
-        x = x + h
-    sim = (h / 3) * somme
-    return sim
-
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         usage()
-
-
         exit(0)
-    print("Bad usage !", file=sys.stderr)
-    exit(84)
+    if len(sys.argv) != 2:
+        print("Bad usage !", file=sys.stderr)
+        exit(84)
+    try:
+        n = int(sys.argv[1])
+    except:
+        print("Bad usage !", file=sys.stderr)
+        exit(84)
+    if n < 0:
+        print("Bad usage !", file=sys.stderr)
+        exit(84)
+    mid = midpoint(n)
+    trap = trapezoidal(n)
+    sim  = (2 * mid + trap) / 3
+    print("Midpoint:")
+    print(f"I{n} = {mid:.10f}")
+    print(f"diff = {abs(math.pi / 2 - mid):.10f}")
+    print("\nTrapezoidal:")
+    print(f"I{n} = {trap:.10f}")
+    print(f"diff = {abs(math.pi / 2 - trap):.10f}")
+    print("\nSimpson:")
+    print(f"I{n} = {sim:.10f}")
+    print(f"diff = {abs(math.pi / 2 - sim):.10f}")
+    exit(0)
 
 main()
