@@ -20,7 +20,7 @@ def f(x, n):
         resultat = resultat * (math.sin(x / 2 * k + 1) / (x / 2 * k + 1))
     return resultat
 
-def mid(n):
+def midpoint(n):
     h = h_letter()
     x = h / 2
     somme = 0
